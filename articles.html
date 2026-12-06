@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles | OkoTeq Designs</title>
+<meta name="description" content="Articles on websites, apps and digital growth for Kenyan businesses from OkoTeq Designs.">
+<link rel="stylesheet" href="/css/oko-public.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="/">Oko<b>Teq</b> Designs</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects.html">Portfolio</a>
+      <a href="/articles.html" aria-current="page">Articles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">Articles</h1>
+  <p class="page-sub">Practical notes on websites, apps and going digital.</p>
+  <div id="list"><p class="note">Loading posts…</p></div>
+</main>
+
+<footer class="site-foot">OkoTeq Designs · Making Businesses Digital</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/js/oko-config.js"></script>
+<script>
+(async function () {
+  var el = document.getElementById('list');
+  var res = await OKO.db.from('posts')
+    .select('title,slug,excerpt,cover_url,created_at')
+    .eq('published', true)
+    .order('created_at', { ascending: false });
+  if (res.error) { el.innerHTML = '<p class="note">Posts could not load. Refresh the page to try again.</p>'; return; }
+  if (!res.data.length) { el.innerHTML = '<p class="note">No posts yet. Check back soon.</p>'; return; }
+  el.innerHTML = res.data.map(function (p) {
+    var img = OKO.safeUrl(p.cover_url);
+    return '<a class="post-row' + (img ? '' : ' no-cover') + '" href="/post.html?slug=' + encodeURIComponent(p.slug) + '">' +
+      (img ? '<img class="cover" loading="lazy" alt="" src="' + OKO.esc(img) + '">' : '') +
+      '<div><h2>' + OKO.esc(p.title) + '</h2><time datetime="' + OKO.esc(p.created_at) + '">' + OKO.fmtDate(p.created_at) + '</time>' +
+      (p.excerpt ? '<p>' + OKO.esc(p.excerpt) + '</p>' : '') + '</div></a>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
