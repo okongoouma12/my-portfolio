@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | OkoTeq Designs</title>
+<style>
+:root{--navy:#0B2545;--orange:#F28C28;--ink:#1B2A3B;--muted:#5B6B7C;--line:#D9DFE7;--soft:#F3F5F8;--bad:#B3261E;--ok:#1E7B4B}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--soft)}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+h1,h2{margin:0;color:var(--navy);line-height:1.25}
+.top{background:var(--navy);color:#fff}
+.top .bar{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top b{color:var(--orange)}
+.top .who{font-size:.88rem;color:#C9D4E3}
+.top .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wrap{max-width:920px;margin:0 auto;padding:24px 20px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
+.narrow{max-width:420px;margin:48px auto}
+.narrow h1{font-size:1.5rem;margin-bottom:4px}
+.sub{margin:0 0 18px;color:var(--muted)}
+label{display:block;margin:0 0 16px;font-weight:600}
+label small{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+input[type=email],input[type=password],input[type=text],input[type=url],input[type=number],textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #B8C2CF;border-radius:6px;background:#fff;color:var(--ink);font-weight:400}
+input[type=file]{display:block;margin-top:8px;font-weight:400}
+textarea{resize:vertical}
+button{cursor:pointer;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:9px 16px;border-radius:6px;font-weight:600}
+button:hover{background:var(--soft)}
+button.primary{background:var(--orange);border-color:var(--orange);color:#1B1200}
+button.primary:hover{background:#E07F1B}
+button.danger{border-color:var(--bad);color:var(--bad)}
+button.link{border:0;background:none;padding:0;color:var(--navy);text-decoration:underline;font-weight:400}
+button:disabled{opacity:.6;cursor:wait}
+.top button{background:transparent;color:#fff;border-color:#5C7391}
+.top button:hover{background:#17335C}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row .name{font-weight:600;overflow-wrap:anywhere}
+.tag{margin-left:10px;font-size:.8rem;padding:2px 8px;border-radius:99px;font-weight:600}
+.tag.live{background:#DFF3E7;color:var(--ok)}
+.tag.draft{background:#EDEFF3;color:var(--muted)}
+.acts{display:flex;gap:8px}
+.thumb{width:160px;height:100px;object-fit:cover;border-radius:4px;margin-top:8px;border:1px solid var(--line)}
+.check{display:flex;align-items:center;gap:10px;font-weight:600}
+.check input{width:20px;height:20px}
+.empty{color:var(--muted);padding:20px 0}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:12px 18px;border-radius:6px;color:#fff;max-width:92vw;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
+#msg.ok{background:var(--ok)}
+#msg.bad{background:var(--bad)}
+.help{color:var(--muted);font-size:.92rem;margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- Login, forgot password, set new password -->
+<main id="auth" hidden>
+  <div class="card narrow">
+    <form id="f-login">
+      <h1>Admin login</h1>
+      <p class="sub">OkoTeq Designs website</p>
+      <label>Email<input id="l-email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="l-pass" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit" id="l-btn">Log in</button>
+      <p class="help"><button class="link" type="button" id="to-forgot">Forgot your password?</button></p>
+    </form>
+
+    <form id="f-forgot" hidden>
+      <h1>Reset your password</h1>
+      <p class="sub">We will email you a link to choose a new password.</p>
+      <label>Email<input id="fg-email" type="email" autocomplete="username" required></label>
+      <button class="primary" type="submit" id="fg-btn">Send reset link</button>
+      <p class="help"><button class="link" type="button" id="to-login">Back to login</button></p>
+    </form>
+
+    <form id="f-reset" hidden>
+      <h1>Choose a new password</h1>
+      <p class="sub">Use at least 8 characters.</p>
+      <label>New password<input id="r-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Repeat new password<input id="r-pass2" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="primary" type="submit">Save new password</button>
+    </form>
+  </div>
+</main>
+
+<!-- Dashboard -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="bar">
+      <div><strong>Oko<b>Teq</b> Admin</strong> <span class="who" id="who"></span></div>
+      <div class="tools">
+        <a href="/" style="color:#C9D4E3">View site</a>
+        <button type="button" id="b-pass">Change password</button>
+        <button type="button" id="b-out">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form class="card" id="f-change" hidden style="margin-bottom:16px">
+      <h2 style="margin-bottom:12px">Change password</h2>
+      <label>New password<input id="c-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Repeat new password<input id="c-pass2" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="primary" type="submit">Save new password</button>
+      <button type="button" id="c-cancel">Cancel</button>
+    </form>
+
+    <div class="tabs" role="group" aria-label="Content type">
+      <button type="button" data-type="posts" aria-pressed="true">Blog posts</button>
+      <button type="button" data-type="projects" aria-pressed="false">Portfolio projects</button>
+    </div>
+
+    <section class="card" id="list-view">
+      <div class="head">
+        <h2 id="list-title">Blog posts</h2>
+        <button class="primary" type="button" id="b-new">New blog post</button>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <form class="card" id="editor" hidden>
+      <h2 id="ed-title" style="margin-bottom:16px"></h2>
+      <div id="ed-fields"></div>
+      <label class="check"><input type="checkbox" id="ed-pub"> Show on the website</label>
+      <p class="help" style="margin:0 0 16px">Untick this to keep a draft hidden from visitors.</p>
+      <button class="primary" type="submit" id="ed-save">Save changes</button>
+      <button type="button" id="ed-cancel">Cancel</button>
+    </form>
+  </main>
+</div>
+
+<div id="msg" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/js/oko-config.js"></script>
+<script>
+(function () {
+  var db = OKO.db, esc = OKO.esc;
+  var ADMIN = 'okoteqdesigns@gmail.com';
+  var $ = function (s) { return document.querySelector(s); };
+  var recovery = location.hash.indexOf('type=recovery') > -1;
+  var type = 'posts', editing = null, cache = {};
+
+  var TYPES = {
+    posts: {
+      label: 'blog post', list: 'Blog posts', folder: 'posts', title: 'title',
+      fields: [
+        { k: 'title', l: 'Title', t: 'text', req: 1 },
+        { k: 'excerpt', l: 'Short summary', t: 'textarea', rows: 2, hint: 'Shown on the blog list and in Google results.' },
+        { k: 'content', l: 'Post', t: 'textarea', rows: 14, hint: 'Leave a blank line between paragraphs. Start a line with ## for a heading, or with - for a bullet.' },
+        { k: 'cover_url', l: 'Cover image', t: 'image' }
+      ]
+    },
+    projects: {
+      label: 'project', list: 'Portfolio projects', folder: 'projects', title: 'name',
+      fields: [
+        { k: 'name', l: 'Project name', t: 'text', req: 1 },
+        { k: 'category', l: 'Category', t: 'text', hint: 'For example: Website, Mobile app, Pharmacy software.' },
+        { k: 'description', l: 'Description', t: 'textarea', rows: 4, hint: 'One or two sentences on what it does for the client.' },
+        { k: 'link', l: 'Project link', t: 'text', hint: 'Optional. The live website or app link.' },
+        { k: 'image_url', l: 'Project image', t: 'image' },
+        { k: 'sort_order', l: 'Order on the page', t: 'number', hint: 'Lower numbers show first. Leave 0 to show newest first.' }
+      ]
+    }
+  };
+
+  function say(text, bad) {
+    var m = $('#msg');
+    m.textContent = text; m.className = bad ? 'bad' : 'ok'; m.hidden = !text;
+    clearTimeout(say.t);
+    if (text) say.t = setTimeout(function () { m.hidden = true; }, 6000);
+  }
+
+  function showAuth(which) {
+    ['login', 'forgot', 'reset'].forEach(function (n) { $('#f-' + n).hidden = n !== which; });
+    $('#auth').hidden = false; $('#app').hidden = true;
+  }
+
+  function showApp(user) {
+    $('#auth').hidden = true; $('#app').hidden = false;
+    $('#who').textContent = user.email;
+    closeEditor();
+  }
+
+  async function route(session) {
+    if (recovery) return;
+    if (session && session.user && (session.user.email || '').toLowerCase() === ADMIN) {
+      if ($('#app').hidden) { showApp(session.user); }
+    } else {
+      if (session) await db.auth.signOut();
+      showAuth('login');
+    }
+  }
+
+  db.auth.onAuthStateChange(function (ev, session) {
+    if (ev === 'PASSWORD_RECOVERY') { recovery = true; showAuth('reset'); return; }
+    if (ev === 'SIGNED_OUT') { showAuth('login'); return; }
+    setTimeout(function () { route(session); }, 0);
+  });
+
+  if (recovery) showAuth('reset');
+  db.auth.getSession().then(function (r) { route(r.data.session); });
+
+  /* ---------- Login / reset ---------- */
+  $('#f-login').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var b = $('#l-btn'); b.disabled = true; b.textContent = 'Logging in…';
+    var r = await db.auth.signInWithPassword({ email: $('#l-email').value.trim(), password: $('#l-pass').value });
+    b.disabled = false; b.textContent = 'Log in';
+    if (r.error) say('The email or password is incorrect.', 1);
+  });
+  $('#to-forgot').onclick = function () { $('#fg-email').value = $('#l-email').value; showAuth('forgot'); };
+  $('#to-login').onclick = function () { showAuth('login'); };
+
+  $('#f-forgot').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var b = $('#fg-btn'); b.disabled = true; b.textContent = 'Sending…';
+    var r = await db.auth.resetPasswordForEmail($('#fg-email').value.trim(), { redirectTo: location.origin + '/admin/index.html' });
+    b.disabled = false; b.textContent = 'Send reset link';
+    if (r.error) say('The reset email could not be sent. Wait a minute and try again.', 1);
+    else say('If that email has an account, a reset link is on its way.');
+  });
+
+  async function setPassword(p1, p2, done) {
+    if (p1.length < 8) return say('Use at least 8 characters.', 1);
+    if (p1 !== p2) return say('The two passwords do not match.', 1);
+    var r = await db.auth.updateUser({ password: p1 });
+    if (r.error) return say(r.error.message, 1);
+    say('Password updated.');
+    done();
+  }
+  $('#f-reset').addEventListener('submit', function (e) {
+    e.preventDefault();
+    setPassword($('#r-pass').value, $('#r-pass2').value, async function () {
+      recovery = false;
+      history.replaceState(null, '', location.pathname);
+      $('#r-pass').value = ''; $('#r-pass2').value = '';
+      var s = await db.auth.getSession(); route(s.data.session);
+    });
+  });
+  $('#f-change').addEventListener('submit', function (e) {
+    e.preventDefault();
+    setPassword($('#c-pass').value, $('#c-pass2').value, function () {
+      $('#c-pass').value = ''; $('#c-pass2').value = ''; $('#f-change').hidden = true;
+    });
+  });
+  $('#b-pass').onclick = function () { $('#f-change').hidden = !$('#f-change').hidden; };
+  $('#c-cancel').onclick = function () { $('#f-change').hidden = true; };
+  $('#b-out').onclick = function () { db.auth.signOut(); };
+
+  /* ---------- Tabs and list ---------- */
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.onclick = function () {
+      type = b.dataset.type;
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      closeEditor();
+    };
+  });
+  $('#b-new').onclick = function () { openEditor(null); };
+
+  async function loadList() {
+    var T = TYPES[type], box = $('#list');
+    $('#list-title').textContent = T.list;
+    $('#b-new').textContent = 'New ' + T.label;
+    box.innerHTML = '<p class="empty">Loading…</p>';
+    var r = await db.from(type).select('*').order('created_at', { ascending: false });
+    if (r.error) { box.innerHTML = '<p class="empty">The list could not load. Refresh the page to try again.</p>'; return; }
+    cache = {};
+    if (!r.data.length) { box.innerHTML = '<p class="empty">Nothing here yet. Click "New ' + esc(T.label) + '" to add the first one.</p>'; return; }
+    box.innerHTML = r.data.map(function (row) {
+      cache[row.id] = row;
+      return '<div class="row"><div class="name">' + esc(row[T.title]) +
+        '<span class="tag ' + (row.published ? 'live' : 'draft') + '">' + (row.published ? 'Showing' : 'Hidden') + '</span></div>' +
+        '<div class="acts"><button type="button" data-act="edit" data-id="' + esc(row.id) + '">Edit</button>' +
+        '<button type="button" class="danger" data-act="del" data-id="' + esc(row.id) + '">Delete</button></div></div>';
+    }).join('');
+  }
+
+  $('#list').addEventListener('click', async function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var row = cache[b.dataset.id]; if (!row) return;
+    if (b.dataset.act === 'edit') return openEditor(row);
+    if (!confirm('Delete "' + row[TYPES[type].title] + '"? This cannot be undone.')) return;
+    var r = await db.from(type).delete().eq('id', row.id);
+    if (r.error) return say('It could not be deleted. Try again.', 1);
+    say('Deleted.'); loadList();
+  });
+
+  /* ---------- Editor ---------- */
+  function fieldHtml(f, v) {
+    var val = v[f.k] == null ? '' : v[f.k], ctl;
+    if (f.t === 'textarea') ctl = '<textarea name="' + f.k + '" rows="' + (f.rows || 3) + '">' + esc(val) + '</textarea>';
+    else if (f.t === 'image') ctl = (val ? '<img class="thumb" alt="Current image" src="' + esc(val) + '">' : '') +
+      '<input type="file" name="' + f.k + '" accept="image/*"><input type="hidden" name="' + f.k + '__old" value="' + esc(val) + '">';
+    else ctl = '<input name="' + f.k + '" type="' + f.t + '" value="' + esc(val) + '"' + (f.req ? ' required' : '') + '>';
+    return '<label>' + esc(f.l) + ctl + (f.hint ? '<small>' + esc(f.hint) + '</small>' : '') + '</label>';
+  }
+
+  function openEditor(row) {
+    var T = TYPES[type], v = row || { published: true };
+    editing = row;
+    $('#ed-title').textContent = (row ? 'Edit ' : 'New ') + T.label;
+    $('#ed-fields').innerHTML = T.fields.map(function (f) { return fieldHtml(f, v); }).join('');
+    $('#ed-pub').checked = v.published !== false;
+    $('#list-view').hidden = true; $('#editor').hidden = false;
+    window.scrollTo(0, 0);
+  }
+  function closeEditor() {
+    editing = null; $('#editor').hidden = true; $('#list-view').hidden = false; loadList();
+  }
+  $('#ed-cancel').onclick = closeEditor;
+
+  function slugify(s) {
+    var t = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+    return t || 'post-' + Date.now();
+  }
+
+  async function upload(file, folder) {
+    if (!/^image\//.test(file.type)) throw new Error('Choose an image file (JPG, PNG or WebP).');
+    if (file.size > 5 * 1024 * 1024) throw new Error('That image is over 5 MB. Choose a smaller one.');
+    var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    var path = folder + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    var r = await db.storage.from('images').upload(path, file, { contentType: file.type, cacheControl: '31536000' });
+    if (r.error) throw r.error;
+    return db.storage.from('images').getPublicUrl(path).data.publicUrl;
+  }
+
+  $('#editor').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = $('#ed-save'); btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      var T = TYPES[type], fd = new FormData(e.target), rec = { published: $('#ed-pub').checked };
+      for (var i = 0; i < T.fields.length; i++) {
+        var f = T.fields[i];
+        if (f.t === 'image') {
+          var file = fd.get(f.k);
+          var url = file && file.size ? await upload(file, T.folder) : null;
+          rec[f.k] = url || fd.get(f.k + '__old') || null;
+        } else if (f.t === 'number') {
+          rec[f.k] = parseInt(fd.get(f.k), 10) || 0;
+        } else {
+          rec[f.k] = String(fd.get(f.k) || '').trim() || null;
+        }
+      }
+      if (type === 'projects' && rec.link && !/^https?:\/\//i.test(rec.link)) rec.link = 'https://' + rec.link;
+      if (type === 'posts' && !editing) rec.slug = slugify(rec.title);
+
+      var r;
+      if (editing) {
+        r = await db.from(type).update(rec).eq('id', editing.id);
+      } else {
+        r = await db.from(type).insert(rec);
+        if (r.error && r.error.code === '23505' && type === 'posts') {
+          rec.slug += '-' + Math.random().toString(36).slice(2, 6);
+          r = await db.from(type).insert(rec);
+        }
+      }
+      if (r.error) throw r.error;
+      say('Saved.');
+      closeEditor();
+    } catch (err) {
+      say((err && err.message) || 'It could not be saved. Try again.', 1);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Save changes';
+    }
+  });
+})();
+</script>
+</body>
+</html>
