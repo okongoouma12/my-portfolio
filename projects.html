@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | OkoTeq Designs</title>
+<meta name="description" content="Recent websites and software projects built by OkoTeq Designs in Nairobi, Kenya.">
+<link rel="stylesheet" href="/css/oko-public.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="/">Oko<b>Teq</b> Designs</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects.html" aria-current="page">Portfolio</a>
+      <a href="/articles.html">Articles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">Portfolio</h1>
+  <p class="page-sub">Recent websites and software built for businesses across Kenya.</p>
+  <div class="grid" id="projects-grid"><p class="note">Loading projects…</p></div>
+</main>
+
+<footer class="site-foot">OkoTeq Designs · Making Businesses Digital</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/js/oko-config.js"></script>
+<script>
+(async function () {
+  var el = document.getElementById('projects-grid');
+  var res = await OKO.db.from('projects')
+    .select('name,description,category,image_url,link,sort_order,created_at')
+    .eq('published', true)
+    .order('sort_order', { ascending: true })
+    .order('created_at', { ascending: false });
+  if (res.error) { el.innerHTML = '<p class="note">Projects could not load. Refresh the page to try again.</p>'; return; }
+  if (!res.data.length) { el.innerHTML = '<p class="note">New projects are coming soon.</p>'; return; }
+  el.innerHTML = res.data.map(function (p) {
+    var img = OKO.safeUrl(p.image_url), link = OKO.safeUrl(p.link);
+    return '<article class="project">' +
+      (img ? '<img loading="lazy" alt="' + OKO.esc(p.name) + '" src="' + OKO.esc(img) + '">' : '') +
+      '<div class="info">' +
+      (p.category ? '<span class="cat">' + OKO.esc(p.category) + '</span>' : '') +
+      '<h3>' + OKO.esc(p.name) + '</h3>' +
+      (p.description ? '<p>' + OKO.esc(p.description) + '</p>' : '') +
+      (link ? '<a class="visit" target="_blank" rel="noopener" href="' + OKO.esc(link) + '">View project</a>' : '') +
+      '</div></article>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
