@@ -153,6 +153,7 @@ button:disabled{opacity:.6;cursor:wait}
         { k: 'title', l: 'Title', t: 'text', req: 1 },
         { k: 'excerpt', l: 'Short summary', t: 'textarea', rows: 2, hint: 'Shown on the blog list and in Google results.' },
         { k: 'content', l: 'Post', t: 'textarea', rows: 14, hint: 'Leave a blank line between paragraphs. Start a line with ## for a heading, or with - for a bullet.' },
+        { k: 'link', l: 'Article link', t: 'text', hint: 'Optional. A page or website this article points to. It shows as a button under the article.' },
         { k: 'cover_url', l: 'Cover image', t: 'image' }
       ]
     },
@@ -348,7 +349,7 @@ button:disabled{opacity:.6;cursor:wait}
           rec[f.k] = String(fd.get(f.k) || '').trim() || null;
         }
       }
-      if (type === 'projects' && rec.link && !/^https?:\/\//i.test(rec.link)) rec.link = 'https://' + rec.link;
+      if (rec.link && !/^https?:\/\//i.test(rec.link)) rec.link = 'https://' + rec.link;
       if (type === 'posts' && !editing) rec.slug = slugify(rec.title);
 
       var r;
