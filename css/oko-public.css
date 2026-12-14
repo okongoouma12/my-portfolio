@@ -47,6 +47,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 .article .body p,.article .body ul{margin:0 0 18px}
 .article .body li{margin-bottom:6px}
 .back{display:inline-block;margin-bottom:24px;color:var(--muted)}
+.cta{display:inline-block;margin-top:8px;padding:11px 20px;background:var(--orange);color:#1B1200;font-weight:600;text-decoration:none;border-radius:6px}
+.cta:hover{background:#E07F1B}
 
 /* Portfolio grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px}
