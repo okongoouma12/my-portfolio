@@ -34,18 +34,19 @@
   var slug = new URLSearchParams(location.search).get('slug');
   if (!slug) { el.innerHTML = '<p class="note">That post was not found.</p>'; return; }
   var res = await OKO.db.from('posts')
-    .select('title,excerpt,content,cover_url,created_at')
+    .select('title,excerpt,content,cover_url,link,created_at')
     .eq('slug', slug).eq('published', true).maybeSingle();
   if (res.error) { el.innerHTML = '<p class="note">The post could not load. Refresh the page to try again.</p>'; return; }
   if (!res.data) { el.innerHTML = '<p class="note">That post was not found.</p>'; return; }
-  var p = res.data, img = OKO.safeUrl(p.cover_url);
+  var p = res.data, img = OKO.safeUrl(p.cover_url), link = OKO.safeUrl(p.link);
   document.title = p.title + ' | OkoTeq Designs';
   var meta = document.querySelector('meta[name="description"]');
   if (meta && p.excerpt) meta.setAttribute('content', p.excerpt);
   el.innerHTML = '<h1>' + OKO.esc(p.title) + '</h1>' +
     '<time datetime="' + OKO.esc(p.created_at) + '">' + OKO.fmtDate(p.created_at) + '</time>' +
     (img ? '<img class="hero" alt="" src="' + OKO.esc(img) + '">' : '') +
-    '<div class="body">' + OKO.render(p.content) + '</div>';
+    '<div class="body">' + OKO.render(p.content) + '</div>' +
+    (link ? '<p><a class="cta" target="_blank" rel="noopener" href="' + OKO.esc(link) + '">Visit link</a></p>' : '');
 })();
 </script>
 </body>
