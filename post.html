@@ -1,53 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Articles | OkoTeq Designs</title>
-<meta name="description" content="Articles from OkoTeq Designs.">
-<link rel="stylesheet" href="/css/oko-public.css">
-</head>
-<body>
-<header class="site-head">
-  <div class="bar">
-    <a class="brand" href="/">Oko<b>Teq</b> Designs</a>
-    <nav aria-label="Main">
-      <a href="/">Home</a>
-      <a href="/projects.html">Portfolio</a>
-      <a href="/articles.html" aria-current="page">Articles</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-  <a class="back" href="/articles.html">Back to all articles</a>
-  <article class="article" id="post"><p class="note">Loading post…</p></article>
-</main>
-
-<footer class="site-foot">OkoTeq Designs · Making Businesses Digital</footer>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="images/logo.png"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Blog | OkoTeq Designs Nairobi</title><meta name="description" content="Practical guides for businesses in Nairobi, Kisumu and across Kenya going digital."><meta name="robots" content="index, follow"></head><body><header id="h"></header>
+<main>
+<section class="s dk"><div class="w"><h1 id="a-title">Loading…</h1><p class="lead" id="a-sub"></p></div></section>
+<section class="s"><div class="w" style="max-width:760px"><p><a href="blog.html">← Back to all articles</a></p><div id="a-body"><p>Loading article…</p></div></div></section>
+</main><footer id="f"></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/js/oko-config.js"></script>
+<script src="js/oko-config.js"></script>
 <script>
 (async function () {
-  var el = document.getElementById('post');
+  var title = document.getElementById('a-title');
+  var sub = document.getElementById('a-sub');
+  var body = document.getElementById('a-body');
+  function missing(msg) {
+    title.textContent = 'Article not found';
+    body.innerHTML = '<p>' + msg + '</p>';
+  }
+  if (!window.OKO) return missing('This article could not load. Refresh the page to try again.');
   var slug = new URLSearchParams(location.search).get('slug');
-  if (!slug) { el.innerHTML = '<p class="note">That post was not found.</p>'; return; }
+  if (!slug) return missing('That article was not found. Go back to the blog to pick one.');
   var res = await OKO.db.from('posts')
     .select('title,excerpt,content,cover_url,link,created_at')
     .eq('slug', slug).eq('published', true).maybeSingle();
-  if (res.error) { el.innerHTML = '<p class="note">The post could not load. Refresh the page to try again.</p>'; return; }
-  if (!res.data) { el.innerHTML = '<p class="note">That post was not found.</p>'; return; }
+  if (res.error) return missing('This article could not load. Refresh the page to try again.');
+  if (!res.data) return missing('That article was not found. Go back to the blog to pick one.');
   var p = res.data, img = OKO.safeUrl(p.cover_url), link = OKO.safeUrl(p.link);
   document.title = p.title + ' | OkoTeq Designs';
   var meta = document.querySelector('meta[name="description"]');
   if (meta && p.excerpt) meta.setAttribute('content', p.excerpt);
-  el.innerHTML = '<h1>' + OKO.esc(p.title) + '</h1>' +
-    '<time datetime="' + OKO.esc(p.created_at) + '">' + OKO.fmtDate(p.created_at) + '</time>' +
-    (img ? '<img class="hero" alt="" src="' + OKO.esc(img) + '">' : '') +
-    '<div class="body">' + OKO.render(p.content) + '</div>' +
-    (link ? '<p><a class="cta" target="_blank" rel="noopener" href="' + OKO.esc(link) + '">Visit link</a></p>' : '');
+  title.textContent = p.title;
+  sub.textContent = OKO.fmtDate(p.created_at);
+  body.innerHTML =
+    (img ? '<img src="' + OKO.esc(img) + '" alt="" style="width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin:0 0 24px">' : '') +
+    OKO.render(p.content) +
+    (link ? '<p><a class="btn" target="_blank" rel="noopener" href="' + OKO.esc(link) + '">Visit link</a></p>' : '');
 })();
 </script>
-</body>
-</html>
+<script src="script.js"></script></body></html>
